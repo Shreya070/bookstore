@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microservices POC Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #764ba2;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .architecture-diagram pre {
+            white-space: pre;
+            line-height: 1.4;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Microservices POC Documentation</h1>
+            <p>Bookstore Application - Spring Cloud Implementation</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#studied">What I Studied</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#built">What I Built</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#run">How to Run</a></li>
+                <li><a href="#api">API Endpoints</a></li>
+                <li><a href="#learnings">Key Learnings</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <section id="introduction">
+                <h2>📖 Introduction</h2>
+                <p>This document describes a Proof of Concept (POC) implementation of a microservices architecture for a bookstore application. The project demonstrates the core concepts of microservices including service discovery, API gateway, and independent service deployment using Spring Cloud ecosystem.</p>
+                
+                <div class="info-box">
+                    <strong>Project Goal:</strong> To understand and implement fundamental microservices patterns and demonstrate how independent services work together in a distributed system.
+                </div>
+            </section>
+            
+            <section id="studied">
+                <h2>📚 What I Studied</h2>
+                
+                <h3>1. Microservices Architecture Fundamentals</h3>
+                <div class="card">
+                    <h4>Definition</h4>
+                    <p>Microservices is an architectural style that structures an application as a collection of loosely coupled, independently deployable services.</p>
+                    
+                    <h4>Key Concepts Learned:</h4>
+                    <ul>
+                        <li><strong>Service Independence:</strong> Each service runs independently and can be deployed separately</li>
+                        <li><strong>Decentralized Data Management:</strong> Each service manages its own database</li>
+                        <li><strong>Communication:</strong> Services communicate via REST APIs</li>
+                        <li><strong>Scalability:</strong> Individual services can be scaled independently based on demand</li>
+                    </ul>
+                </div>
+                
+                <h3>2. Service Discovery Pattern</h3>
+                <div class="card">
+                    <h4>What is Service Discovery?</h4>
+                    <p>A mechanism that allows services to find and communicate with each other without hardcoding network locations.</p>
+                    
+                    <h4>How it Works:</h4>
+                    <ul>
+                        <li>Services register themselves with a discovery server</li>
+                        <li>Other services query the discovery server to find available instances</li>
+                        <li>Automatic health checking and deregistration</li>
+                    </ul>
+                    
+                    <h4>Netflix Eureka:</h4>
+                    <ul>
+                        <li>Service registry for resilient mid-tier load balancing and failover</li>
+                        <li>Services register at startup and deregister at shutdown</li>
+                        <li>Provides a dashboard to monitor registered services</li>
+                    </ul>
+                </div>
+                
+                <h3>3. API Gateway Pattern</h3>
+                <div class="card">
+                    <h4>Purpose:</h4>
+                    <ul>
+                        <li>Single entry point for all client requests</li>
+                        <li>Routes requests to appropriate microservices</li>
+                        <li>Handles cross-cutting concerns (authentication, logging, rate limiting)</li>
+                    </ul>
+                    
+                    <h4>Spring Cloud Gateway:</h4>
+                    <ul>
+                        <li>Built on Spring Framework 5, Project Reactor, and Spring Boot 2.0</li>
+                        <li>Provides dynamic routing based on service discovery</li>
+                        <li>Non-blocking, reactive architecture</li>
+                    </ul>
+                </div>
+                
+                <h3>4. Key Microservices Principles</h3>
+                <div class="highlight">
+                    <ul>
+                        <li><strong>Single Responsibility:</strong> Each service has one specific business capability</li>
+                        <li><strong>Autonomy:</strong> Services are independent and self-contained</li>
+                        <li><strong>Resilience:</strong> Failure in one service doesn't bring down the entire system</li>
+                        <li><strong>Technology Diversity:</strong> Different services can use different technologies</li>
+                        <li><strong>Continuous Delivery:</strong> Services can be deployed independently</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="architecture">
+                <h2>🏗️ Architecture Overview</h2>
+                
+                <div class="architecture-diagram">
+                    <pre>
+┌─────────────┐
+│   Client    │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────────────┐
+│   API Gateway       │
+│   (Port: 8888)      │
+└──────┬──────────────┘
+       │
+       │ Discovers services via
+       ▼
+┌─────────────────────┐
+│  Eureka Server      │
+│  (Port: 8761)       │
+│  Service Registry   │
+└──────┬──────────────┘
+       │
+       │ Registers
+       ▼
+┌─────────────────────┐
+│  Book Service       │
+│  (Port: 8080)       │
+│  + PostgreSQL DB    │
+└─────────────────────┘
+                    </pre>
+                </div>
+                
+                <h3>Request Flow:</h3>
+                <ol>
+                    <li>All services register with Eureka Server on startup</li>
+                    <li>API Gateway discovers available services from Eureka</li>
+                    <li>Client sends requests to API Gateway</li>
+                    <li>Gateway routes requests to appropriate microservice</li>
+                    <li>Services communicate with their respective databases</li>
+                </ol>
+            </section>
+            
+            <section id="built">
+                <h2>🔨 What I Built</h2>
+                
+                <div class="service-card">
+                    <h3>1. Eureka Server (Service Registry)</h3>
+                    <ul>
+                        <li>Central service registry where all microservices register</li>
+                        <li>Provides service discovery mechanism</li>
+                        <li>Dashboard to monitor service health and status</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>2. API Gateway</h3>
+                    <ul>
+                        <li>Single entry point for all client requests</li>
+                        <li>Dynamic routing based on service names</li>
+                        <li>Integrates with Eureka for service discovery</li>
+                        <li>Load balancing across service instances</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>3. Book Service</h3>
+                    <ul>
+                        <li>RESTful microservice for book management</li>
+                        <li>CRUD operations for books</li>
+                        <li>PostgreSQL database integration</li>
+                        <li>Registers with Eureka Server</li>
+                        <li>Accessible through API Gateway</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="tech-stack">
+                <h2>💻 Technical Stack</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Technology</th>
+                            <th>Version</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Framework</td>
+                            <td>Spring Boot</td>
+                            <td>3.1.4 / 3.1.5</td>
+                        </tr>
+                        <tr>
+                            <td>Language</td>
+                            <td>Java</td>
+                            <td>17</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud</td>
+                            <td>Spring Cloud</td>
+                            <td>2022.0.4</td>
+                        </tr>
+                        <tr>
+                            <td>Service Discovery</td>
+                            <td>Netflix Eureka</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>API Gateway</td>
+                            <td>Spring Cloud Gateway</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Database</td>
+                            <td>PostgreSQL</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>ORM</td>
+                            <td>Spring Data JPA</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Build Tool</td>
+                            <td>Maven</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Additional Libraries</td>
+                            <td>Lombok, ModelMapper</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section id="services">
+                <h2>⚙️ Service Details</h2>
+                
+                <h3>1. Eureka Server</h3>
+                <div class="card">
+                    <p><strong>Purpose:</strong> Service registry and discovery server</p>
+                    
+                    <h4>Configuration:</h4>
+                    <ul>
+                        <li>Port: <span class="badge">8761</span></li>
+                        <li>Application Name: <span class="badge">service-registry</span></li>
+                        <li>Dashboard URL: <code>http://localhost:8761</code></li>
+                    </ul>
+                    
+                    <h4>Main Annotation:</h4>
+                    <div class="code-block">@EnableEurekaServer</div>
+                </div>
+                
+                <h3>2. API Gateway</h3>
+                <div class="card">
+                    <p><strong>Purpose:</strong> Routes client requests to appropriate microservices</p>
+                    
+                    <h4>Configuration:</h4>
+                    <ul>
+                        <li>Port: <span class="badge">8888</span></li>
+                        <li>Application Name: <span class="badge">gateway-service</span></li>
+                        <li>Registers with Eureka</li>
+                        <li>Enables service discovery locator</li>
+                    </ul>
+                    
+                    <h4>Routing Pattern:</h4>
+                    <div class="code-block">http://localhost:8888/{service-name}/{endpoint}</div>
+                </div>
+                
+                <h3>3. Book Service</h3>
+                <div class="card">
+                    <p><strong>Purpose:</strong> Manages book inventory and operations</p>
+                    
+                    <h4>Configuration:</h4>
+                    <ul>
+                        <li>Port: <span class="badge">8080</span></li>
+                        <li>Application Name: <span class="badge">book-service</span></li>
+                        <li>Database: PostgreSQL (Port: 5433)</li>
+                        <li>Database Name: <span class="badge">bookstore</span></li>
+                    </ul>
+                    
+                    <h4>Entity Model - Book:</h4>
+                    <ul>
+                        <li>id (Integer) - Primary Key</li>
+                        <li>title (String)</li>
+                        <li>authorName (String)</li>
+                        <li>pressName (String)</li>
+                        <li>bookYear (Integer)</li>
+                        <li>isbn (String)</li>
+                    </ul>
+                    
+                    <h4>Layers:</h4>
+                    <ul>
+                        <li><strong>Controller:</strong> REST endpoints</li>
+                        <li><strong>Service:</strong> Business logic</li>
+                        <li><strong>Repository:</strong> Database operations</li>
+                        <li><strong>DTO:</strong> Data transfer objects</li>
+                        <li><strong>Exception Handling:</strong> Global exception handler</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="run">
+                <h2>▶️ How to Run</h2>
+                
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Java 17 or higher</li>
+                    <li>Maven</li>
+                    <li>PostgreSQL database</li>
+                </ul>
+                
+                <h3>Steps</h3>
+                
+                <h4>1. Start PostgreSQL Database</h4>
+                <div class="code-block">
+# Ensure PostgreSQL is running on port 5433
+# Create database: bookstore
+# Username: postgres
+# Password: root
+                </div>
+                
+                <h4>2. Start Eureka Server</h4>
+                <div class="code-block">
+cd eureka-server
+mvn spring-boot:run
+                </div>
+                <p>Verify at: <a href="http://localhost:8761" target="_blank">http://localhost:8761</a></p>
+                
+                <h4>3. Start API Gateway</h4>
+                <div class="code-block">
+cd gateway
+mvn spring-boot:run
+                </div>
+                <p>Running on: <code>http://localhost:8888</code></p>
+                
+                <h4>4. Start Book Service</h4>
+                <div class="code-block">
+cd book-service
+mvn spring-boot:run
+                </div>
+                <p>Running on: <code>http://localhost:8080</code></p>
+                
+                <div class="success-box">
+                    <strong>✅ Verification:</strong> Check Eureka Dashboard at <code>http://localhost:8761</code>. You should see <code>BOOK-SERVICE</code> and <code>GATEWAY-SERVICE</code> registered.
+                </div>
+            </section>
+            
+            <section id="api">
+                <h2>🌐 API Endpoints</h2>
+                
+                <h3>Access Methods</h3>
+                <div class="info-box">
+                    <p><strong>Direct Access (Book Service):</strong> <code>http://localhost:8080/api</code></p>
+                    <p><strong>Via API Gateway:</strong> <code>http://localhost:8888/book-service/api</code></p>
+                </div>
+                
+                <h3>Available Endpoints</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge">GET</span></td>
+                            <td>/all</td>
+                            <td>Get all books</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">GET</span></td>
+                            <td>/book/{id}</td>
+                            <td>Get book by ID</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">GET</span></td>
+                            <td>/bookyear/{year}</td>
+                            <td>Get books by publication year</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">POST</span></td>
+                            <td>/</td>
+                            <td>Create a new book</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">DELETE</span></td>
+                            <td>/delete/{id}</td>
+                            <td>Delete a book by ID</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Sample Requests</h3>
+                
+                <h4>1. Create a Book</h4>
+                <div class="code-block">
+POST http://localhost:8888/book-service/api
+Content-Type: application/json
+
+{
+  "title": "Microservices Patterns",
+  "authorName": "Chris Richardson",
+  "pressName": "Manning Publications",
+  "bookYear": 2018,
+  "isbn": "978-1617294549"
+}
+                </div>
+                
+                <h4>2. Get All Books</h4>
+                <div class="code-block">
+GET http://localhost:8888/book-service/api/all
+                </div>
+                
+                <h4>3. Get Book by ID</h4>
+                <div class="code-block">
+GET http://localhost:8888/book-service/api/book/1
+                </div>
+                
+                <h4>4. Get Books by Year</h4>
+                <div class="code-block">
+GET http://localhost:8888/book-service/api/bookyear/2018
+                </div>
+                
+                <h4>5. Delete Book</h4>
+                <div class="code-block">
+DELETE http://localhost:8888/book-service/api/delete/1
+                </div>
+            </section>
+            
+            <section id="learnings">
+                <h2>🎓 Key Learnings</h2>
+                
+                <h3>1. Service Independence</h3>
+                <div class="card">
+                    <ul>
+                        <li>Each service can be developed, deployed, and scaled independently</li>
+                        <li>Services have their own databases (database per service pattern)</li>
+                        <li>Failure in one service doesn't affect others</li>
+                    </ul>
+                </div>
+                
+                <h3>2. Service Discovery Benefits</h3>
+                <div class="card">
+                    <ul>
+                        <li>No need to hardcode service URLs</li>
+                        <li>Dynamic service registration and deregistration</li>
+                        <li>Automatic load balancing</li>
+                        <li>Health monitoring</li>
+                    </ul>
+                </div>
+                
+                <h3>3. API Gateway Advantages</h3>
+                <div class="card">
+                    <ul>
+                        <li>Single entry point simplifies client code</li>
+                        <li>Centralized cross-cutting concerns</li>
+                        <li>Service abstraction from clients</li>
+                        <li>Easy to add authentication, rate limiting, etc.</li>
+                    </ul>
+                </div>
+                
+                <h3>4. Microservices Challenges Observed</h3>
+                <div class="highlight">
+                    <ul>
+                        <li>Increased complexity in deployment</li>
+                        <li>Need for proper monitoring and logging</li>
+                        <li>Network latency between services</li>
+                        <li>Data consistency across services</li>
+                        <li>Testing becomes more complex</li>
+                    </ul>
+                </div>
+                
+                <h3>5. Best Practices Applied</h3>
+                <div class="success-box">
+                    <ul>
+                        <li>Configuration externalization</li>
+                        <li>Proper exception handling</li>
+                        <li>RESTful API design</li>
+                        <li>Separation of concerns (Controller-Service-Repository)</li>
+                        <li>Use of DTOs for data transfer</li>
+                    </ul>
+                </div>
+                
+                <h3>6. Spring Cloud Ecosystem</h3>
+                <div class="card">
+                    <ul>
+                        <li>Seamless integration between components</li>
+                        <li>Convention over configuration</li>
+                        <li>Production-ready features</li>
+                        <li>Active community support</li>
+                    </ul>
+                </div>
+                
+                <h3>Future Enhancements</h3>
+                <ol>
+                    <li>Add More Services: User Service, Order Service</li>
+                    <li>Implement Circuit Breaker: Using Resilience4j</li>
+                    <li>Add Distributed Tracing: Using Zipkin/Sleuth</li>
+                    <li>Implement API Security: OAuth2/JWT</li>
+                    <li>Add Centralized Configuration: Spring Cloud Config</li>
+                    <li>Implement Message Queue: RabbitMQ/Kafka for async communication</li>
+                    <li>Add Monitoring: Prometheus + Grafana</li>
+                    <li>Containerization: Docker and Kubernetes deployment</li>
+                </ol>
+            </section>
+            
+            <section>
+                <h2>✅ Conclusion</h2>
+                <div class="success-box">
+                    <p>This POC successfully demonstrates the fundamental concepts of microservices architecture using Spring Cloud. The implementation includes service discovery, API gateway, and a functional microservice with database integration. The project provides a solid foundation for understanding how microservices work together in a distributed system.</p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p><strong>Bookstore Microservices POC</strong></p>
+            <p>January 2025</p>
+            <p>Built with Spring Boot & Spring Cloud</p>
+        </footer>
+    </div>
+</body>
+</html>
